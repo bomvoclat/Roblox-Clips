@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Clips</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  height: 75px;
+  background: #19191f;
+  border-bottom: 1px solid #30303a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+}
+.logo { font-size: 25px; font-weight: bold; color: #a879ff; }
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 25px;
+}
+nav a:hover { color: #b68aff; }
+main { max-width: 1100px; margin: 45px auto; padding: 0 20px; }
+h1 { font-size: 34px; }
+.subtitle { color: #999; }
+.upload {
+  background: #24202f;
+  border: 1px dashed #9865ed;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 30px 0;
+  text-align: center;
+}
+button {
+  background: #8955e8;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #a77af5; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 22px;
+}
+.card {
+  background: #1c1c24;
+  border: 1px solid #30303a;
+  border-radius: 13px;
+  overflow: hidden;
+}
+video, .preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #292333;
+  object-fit: cover;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+}
+.info { padding: 15px; }
+.info p { color: #999; font-size: 14px; }
+.like { background: #30243f; margin-top: 5px; }
+footer {
+  text-align: center;
+  color: #777;
+  padding: 40px;
+}
+@media(max-width:600px) {
+  header { padding: 0 15px; }
+  nav a { margin-left: 8px; font-size: 12px; }
+  .logo { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎮 ROBLOX CLIPS</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#clips">Clips</a>
+    <a href="#upload">Upload</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Discover Roblox clips.</h1>
+  <p class="subtitle">Share your best gaming moments with everyone.</p>
+
+  <section class="upload" id="upload">
+    <h2>Upload your gameplay</h2>
+    <p class="subtitle">Choose a video from your computer.</p>
+    <input type="file" id="videoFile" accept="video/*">
+    <br><br>
+    <button onclick="uploadVideo()">Upload clip</button>
+    <p id="message"></p>
+  </section>
+
+  <h2 id="clips">🔥 Popular clips</h2>
+
+  <div class="grid" id="videoGrid">
+    <div class="card">
+      <div class="preview">▶️</div>
+      <div class="info">
+        <h3>Blox Fruits Gameplay</h3>
+        <p>By RobloxPlayer</p>
+        <button class="like" onclick="like(this)">♥️ <span>124</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview">▶️</div>
+      <div class="info">
+        <h3>Epic Roblox Moment</h3>
+        <p>By Gamer123</p>
+        <button class="like" onclick="like(this)">♥️ <span>86</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>ROBLOX CLIPS © 2026</footer>
+
+<script>
+function like(button) {
+  const count = button.querySelector("span");
+  count.textContent = Number(count.textContent) + 1;
+}
+
+function uploadVideo() {
+  const file = document.getElementById("videoFile").files[0];
+  const message = document.getElementById("message");
+
+  if (!file) {
+    message.textContent = "Please select a video first!";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    message.textContent = "Please select a video file.";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const video = document.createElement("video");
+  video.src = url;
+  video.controls = true;
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  const title = document.createElement("h3");
+  title.textContent = file.name;
+
+  const author = document.createElement("p");
+  author.textContent = "Your clip";
+
+  info.append(title, author);
+  card.append(video, info);
+  document.getElementById("videoGrid").prepend(card);
+
+  message.textContent = "Clip added successfully!";
+}
+</script>
+
+</body>
+</html>
